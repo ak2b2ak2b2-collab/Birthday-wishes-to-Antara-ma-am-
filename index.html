@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Antara Ma'am</title>
+    <style>
+        /* Universe Theme & General Settings */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Georgia', serif; 
+            overflow: hidden;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            color: #ffffff;
+        }
+
+        /* Animated Stars Background */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 0;
+        }
+        .stars::after {
+            content: "";
+            position: absolute;
+            top: -10rem;
+            left: -10rem;
+            width: 100rem;
+            height: 100rem;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 5s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0% { transform: translateY(0); opacity: 0.4; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-50px); opacity: 0.4; }
+        }
+
+        /* Slider Container */
+        .slider-container {
+            position: relative;
+            z-index: 1;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Beautiful Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+            max-width: 800px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Text Styling */
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .thank-you-title {
+            font-size: 5rem;
+            background: -webkit-linear-gradient(#fff, #a1c4fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            margin-top: 40px;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="stars"></div>
+
+    <div class="slider-container" id="slider">
+        <div class="slide">
+            <div class="glass-card">
+                <h1>Wishing you a very Happy Birthday,<br> Antara ma’am! 🎉</h1>
+                <p>May this year bring you lots of happiness, success, and good health.<br>Have a wonderful day ahead. ✨</p>
+                <button class="btn" onclick="goToSlide(1)">Next ➔</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="glass-card">
+                <p>Thank you so much for all your guidance and support.<br>Because of your teaching, my exam went very well today.<br>I’m truly grateful for everything you have taught me. ✨</p>
+                <button class="btn" onclick="goToSlide(2)">Next ➔</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="glass-card">
+                <h1 class="thank-you-title">Thank You</h1>
+                <p style="font-style: italic;">From your student, Aryan</p>
+                <button class="btn" onclick="goToSlide(0)">↺ Read Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isMusicPlaying = false;
+
+        function goToSlide(slideIndex) {
+            // Slide transition logic
+            const slider = document.getElementById('slider');
+            slider.style.transform = `translateX(-${slideIndex * 100}vw)`;
+
+            // Music play logic (starts on first interaction)
+            if (!isMusicPlaying) {
+                const bgMusic = document.getElementById('bg-music');
+                bgMusic.play();
+                isMusicPlaying = true;
+            }
+        }
+    </script>
+
+</body>
+      </html>
+      
